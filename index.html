@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Snake</title>
+  <script src="target/Snake-1.0-SNAPSHOT.wasm.js"></script>
+</head>
+<body>
+<script>
+  WebAssembly.instantiateStreaming(fetch('target/Snake-1.0-SNAPSHOT.wasm'), wasmImports)
+      .then(obj => {
+        wasmImports.instance = obj.instance;
+        const exports = obj.instance.exports;
+        console.log(exports.divide(1, 102));
+        console.log(exports.my_string("Meow Meow"));
+        console.log(exports.print_foo(exports.foo(12, 23)["2"]["2"]));
+      })
+      //.catch(err => document.write(err));
+</script>
+</body>
+</html>
